@@ -4,8 +4,9 @@
     {
       "ativo": true,
       "titulo": "Feliz Natal, jogadores!",
-      "mensagem": "A equipe WOSVIP deseja boas festas. Aproveite as férias para construir algo incrível! Chame seus amigos para está diversão.",
+      "mensagem": "A equipe WOSVIP deseja boas festas. Aproveite as férias para construir algo incrível! Chame seus amigos para esta diversão.",
       "imagem": "natal.gif",
+      "imagem_direita": "mascote.gif",
       "cor_fundo": "#16241B",
       "cor_texto": "#FFFFFF",
       "inicio": "2026-11-01",
