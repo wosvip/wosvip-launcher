@@ -1,22 +1,38 @@
 # WOSVIP Launcher
-**Minecraft Java Edition para Windows · Versão 02.6.6.94**
+**Minecraft Java Edition para Windows · Versão 02.6.6.96**
 
 Launcher independente para gerenciar instalações, escolher carregadores e personalizar seu personagem.
 
-[**Site do projeto**](https://wosvip.github.io/wosvip-launcher/) · [**Releases**](https://github.com/wosvip/wosvip-launcher/releases) · [**Guia do ServidorPlus**](https://wosvip.github.io/wosvip-launcher/guia/)
+[**Baixar o instalador**](https://github.com/wosvip/wosvip-launcher/releases/latest) · [**Site do projeto**](https://wosvip.github.io/wosvip-launcher/) · [**Releases**](https://github.com/wosvip/wosvip-launcher/releases) · [**Guia do ServidorPlus**](https://wosvip.github.io/wosvip-launcher/guia/)
 
-> **Versão 02.6.6.94:** testada localmente no Windows 11. A distribuição pública do instalador e a verificação de atualizações pelo GitHub ainda serão preparadas.
+> **Versão 02.6.6.96:** atualização automática pelo GitHub e novo quadro de anúncios na página Início. Testada no Windows 11 (64 bits).
 
 ## Conheça o launcher
 ![Tela inicial do WOSVIP Launcher](assets/inicio.webp)
 
-### Recursos validados
+### Recursos
 - Perfis Minecraft Java com **Vanilla, Fabric, Forge e NeoForge**.
 - Login Microsoft e restauração de sessão com conta Minecraft Java válida.
 - Visualização 3D de skins, capas oficiais e integração com **MinecraftCapes**.
 - Gerenciamento de instalações e atalhos para pastas do Minecraft e mods.
+- Backup dos mundos em `.zip` e exclusão de instalação com envio para a Lixeira.
 - Detecção de Java, ajustes de RAM e resolução e ferramentas de diagnóstico.
-- Minimização do launcher ao abrir o jogo e restauração ao encerrar, nos testes locais.
+- Minimização do launcher ao abrir o jogo e restauração ao encerrar.
+- **Atualização automática** pelo GitHub Releases.
+- **Quadro de anúncios** na página Início, com imagens e GIFs animados.
+
+## Como instalar
+1. Abra a [última versão em Releases](https://github.com/wosvip/wosvip-launcher/releases/latest) e baixe o arquivo `WOSVIP_Launcher_<versão>_Setup.exe`.
+2. Execute o instalador e siga as telas (Avançar → Instalar → Concluir). Não é preciso ser administrador.
+3. Se o Windows mostrar "O Windows protegeu o computador", clique em **Mais informações → Executar assim mesmo** (o instalador ainda não tem assinatura digital).
+
+Para atualizar manualmente, basta instalar a versão nova por cima: perfis, mundos, skins e login são preservados.
+
+## Atualizações automáticas
+- Ao abrir, o launcher procura uma versão nova em [Releases](https://github.com/wosvip/wosvip-launcher/releases) no máximo **uma vez por semana**.
+- Na página **Início**, o botão **Procurar atualizações** faz a busca na hora.
+- Quando há versão nova, o launcher mostra as novidades e **só atualiza se você autorizar**. Ao confirmar, ele baixa o instalador, fecha, instala e abre de novo sozinho.
+- Sem internet, nada acontece: a busca é repetida na próxima abertura.
 
 ## Telas
 | Jogar | Instalações |
@@ -34,8 +50,45 @@ Mod gratuito da wosvip® para Minecraft Java 26.3 com Fabric (homes, warps, econ
 
 [**Abrir o guia**](https://wosvip.github.io/wosvip-launcher/guia/) · [**Baixar o guia em PDF**](https://wosvip.github.io/wosvip-launcher/guia/ServidorPlus-Guia.pdf)
 
-## Distribuição e próximos passos
-Consulte [Releases](https://github.com/wosvip/wosvip-launcher/releases) para verificar se há instalador publicado. A futura consulta a atualizações usará o GitHub Releases, com aviso e instalação **somente mediante autorização**. Esse mecanismo ainda não está implementado.
+## Para a equipe: publicar versões e anúncios
+<details>
+<summary>Publicar uma versão nova</summary>
+
+1. Aumente a versão no projeto (`.csproj` e `.iss`) e gere o instalador.
+2. Em [Releases](https://github.com/wosvip/wosvip-launcher/releases), crie uma release com a tag da versão (ex.: `v2.6.6.97`) e anexe o `WOSVIP_Launcher_<versão>_Setup.exe`.
+3. Deixe marcada como **versão mais recente** (não use pré-lançamento). O texto da release aparece como "Novidades" no launcher.
+</details>
+
+<details>
+<summary>Trocar o anúncio da página Início</summary>
+
+O launcher lê [`anuncio/anuncio.json`](anuncio/anuncio.json). Editando esse arquivo (e as imagens da pasta `anuncio/`), a mudança aparece na próxima vez que o launcher abrir, sem gerar versão nova.
+
+```json
+{
+  "trocar_a_cada_segundos": 10,
+  "anuncios": [
+    {
+      "ativo": true,
+      "titulo": "Feliz Natal, jogadores!",
+      "mensagem": "A equipe WOSVIP deseja boas festas.",
+      "imagem": "natal.gif",
+      "link": "https://github.com/wosvip/wosvip-launcher",
+      "botao": "Saiba mais",
+      "cor_fundo": "#16241B",
+      "cor_texto": "#FFFFFF",
+      "inicio": "2026-12-01",
+      "fim": "2026-12-26"
+    }
+  ]
+}
+```
+
+- `imagem`: arquivo da pasta `anuncio/` ou link `https://` completo. PNG, JPG ou **GIF animado**.
+- `link` e `botao` são opcionais. Só imagem, sem título e sem mensagem, vira um banner clicável.
+- `inicio` e `fim` (formato `AAAA-MM-DD`) fazem o anúncio aparecer e sumir sozinho.
+- Vários anúncios se revezam a cada `trocar_a_cada_segundos`. Use `"ativo": false` para esconder um anúncio.
+</details>
 
 ## Aviso
 Projeto independente e não oficial, sem vínculo, patrocínio ou endosso da Microsoft, Mojang ou Minecraft. Destinado a usuários com licença válida do Minecraft: Java Edition. Não contorna autenticação nem verificações de propriedade do jogo.
