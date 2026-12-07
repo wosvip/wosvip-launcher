@@ -1,11 +1,11 @@
 # WOSVIP Launcher
-**Minecraft Java Edition para Windows · Versão 02.6.6.96**
+**Minecraft Java e Bedrock para Windows · Versão 02.6.6.101**
 
 Launcher independente para gerenciar instalações, escolher carregadores e personalizar seu personagem.
 
 [**Baixar o instalador**](https://github.com/wosvip/wosvip-launcher/releases/latest) · [**Site do projeto**](https://wosvip.github.io/wosvip-launcher/) · [**Releases**](https://github.com/wosvip/wosvip-launcher/releases) · [**Guia do ServidorPlus**](https://wosvip.github.io/wosvip-launcher/guia/)
 
-> **Versão 02.6.6.96:** atualização automática pelo GitHub e novo quadro de anúncios na página Início. Testada no Windows 11 (64 bits).
+> **Versão 02.6.6.101:** nova aba **Bedrock Edition**, que abre o Minecraft Bedrock oficial, com as notas de versão oficiais do Bedrock; menu com a conta Microsoft em destaque. Testada no Windows 11 (64 bits).
 
 ## Conheça o launcher
 ![Tela inicial do WOSVIP Launcher](assets/inicio.webp)
@@ -20,6 +20,7 @@ Launcher independente para gerenciar instalações, escolher carregadores e pers
 - Minimização do launcher ao abrir o jogo e restauração ao encerrar.
 - **Atualização automática** pelo GitHub Releases.
 - **Quadro de anúncios** na página Início, com imagens e GIFs animados.
+- **Minecraft Bedrock:** aba Bedrock Edition que reconhece o Bedrock oficial (Microsoft Store), abre o jogo com um clique e mostra as notas de versão oficiais. Sem o jogo instalado, leva à página dele na Microsoft Store.
 
 ## Como instalar
 1. Abra a [última versão em Releases](https://github.com/wosvip/wosvip-launcher/releases/latest) e baixe o arquivo `WOSVIP_Launcher_<versão>_Setup.exe`.
